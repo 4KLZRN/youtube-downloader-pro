@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | YouTube Downloader PRO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/theme.css">
+    <style>
+        /* Register Specific Styles */
+        .register-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-dark);
+            z-index: -2;
+        }
+
+        .register-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 30%, rgba(255, 0, 0, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 90% 70%, rgba(62, 166, 255, 0.15) 0%, transparent 50%);
+            animation: pulse 10s ease-in-out infinite alternate;
+        }
+
+        /* Register Page */
+        .register-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 40px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 520px;
+            animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Register Card */
+        .register-card {
+            background: var(--gradient-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        /* Progress Steps */
+        .register-steps {
+            display: flex;
+            padding: 30px 40px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 10px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 600;
+            color: var(--youtube-text-secondary);
+            transition: var(--transition);
+        }
+
+        .step.active .step-number {
+            background: var(--gradient-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            color: var(--youtube-text-secondary);
+            font-weight: 500;
+        }
+
+        .step.active .step-label {
+            color: var(--youtube-text);
+        }
+
+        .step-line {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+        }
+
+        /* Logo Section */
+        .register-logo {
+            padding: 30px 40px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .register-logo h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, var(--youtube-text), var(--youtube-red-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .register-logo p {
+            color: var(--youtube-text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Form Sections */
+        .form-section {
+            padding: 40px;
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: slideInRight 0.5s ease;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            color: var(--youtube-text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-title i {
+            color: var(--youtube-red);
+        }
+
+        /* Password Strength */
+        .password-strength {
+            margin-top: 12px;
+        }
+
+        .strength-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak { background: var(--danger); width: 25%; }
+        .strength-medium { background: var(--warning); width: 50%; }
+        .strength-good { background: var(--success); width: 75%; }
+        .strength-strong { background: #00C853; width: 100%; }
+
+        .strength-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--youtube-text-secondary);
+        }
+
+        /* Plan Selector */
+        .plan-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .plan-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            border-color: var(--youtube-red);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .plan-card.selected {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: var(--youtube-red);
+            box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.2);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .plan-pro .plan-badge {
+            background: linear-gradient(135deg, #3EA6FF, #1E88E5);
+        }
+
+        .plan-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--youtube-red);
+        }
+
+        .plan-pro .plan-icon {
+            background: rgba(62, 166, 255, 0.2);
+            color: var(--success);
+        }
+
+        .plan-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--youtube-text);
+        }
+
+        .plan-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--youtube-text);
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--youtube-text-secondary);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            color: var(--youtube-text-secondary);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-features li i {
+            color: var(--success);
+        }
+
+        /* Terms */
+        .terms-agreement {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .terms-checkbox input[type="checkbox"] {
+            margin-top: 4px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--youtube-red);
+        }
+
+        .terms-label {
+            font-size: 0.9rem;
+            color: var(--youtube-text);
+            line-height: 1.5;
+        }
+
+        .terms-label a {
+            color: var(--success);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .terms-label a:hover {
+            text-decoration: underline;
+        }
+
+        /* Form Navigation */
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .btn-prev {
+            order: 1;
+        }
+
+        .btn-next {
+            order: 2;
+        }
+
+        .btn-submit {
+            order: 2;
+            display: none;
+        }
+
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            padding: 60px 40px;
+            display: none;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(62, 166, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 3rem;
+            color: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        .success-message h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            color: var(--youtube-text);
+        }
+
+        .success-message p {
+            color: var(--youtube-text-secondary);
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        .register-footer {
+            padding: 30px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--youtube-text-secondary);
+        }
+
+        .register-footer a {
+            color: var(--success);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 4px;
+            transition: var(--transition);
+        }
+
+        .register-footer a:hover {
+            color: var(--info);
+        }
+
+        /* Back Button */
+        .back-button {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius);
+            color: var(--youtube-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-4px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .plan-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .register-steps {
+                padding: 30px 24px 20px;
+            }
+            
+            .form-section {
+                padding: 30px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-navigation {
+                flex-direction: column;
+            }
+            
+            .btn-prev,
+            .btn-next,
+            .btn-submit {
+                width: 100%;
+            }
+            
+            .btn-prev {
+                order: 2;
+            }
+            
+            .btn-next,
+            .btn-submit {
+                order: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="register-background"></div>
+
+    <!-- Back Button -->
+    <a href="/" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Voltar ao site
+    </a>
+
+    <!-- Register Page -->
+    <div class="register-page">
+        <div class="register-container">
+            <div class="register-card">
+                <!-- Progress Steps -->
+                <div class="register-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Conta</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Plano</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Termos</div>
+                        <div class="step-line"></div>
+                    </div>
+                </div>
+
+                <!-- Logo -->
+                <div class="register-logo">
+                    <h1>Comece agora</h1>
+                    <p>Crie sua conta gratuitamente</p>
+                </div>
+
+                <!-- Form Sections -->
+                <div class="form-sections">
+                    <!-- Step 1: Account -->
+                    <div class="form-section active" id="step-1">
+                        <h2 class="form-title">
+                            <i class="fas fa-user-circle"></i>
+                            Informações da Conta
+                        </h2>
+
+                        <form id="registerForm">
+                            <!-- Username -->
+                            <div class="form-group">
+                                <label class="form-label" for="username">
+                                    <i class="fas fa-user"></i>
+                                    Nome de Usuário
+                                </label>
+                                <input type="text" id="username" class="form-control" placeholder="Como quer ser chamado" required>
+                                <small class="form-text" style="color: var(--youtube-text-secondary); margin-top: 8px; display: block;">
+                                    Este será seu nome de exibição
+                                </small>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label class="form-label" for="email">
+                                    <i class="fas fa-envelope"></i>
+                                    E-mail
+                                </label>
+                                <input type="email" id="email" class="form-control" placeholder="seu@email.com" required>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="form-group">
+                                <label class="form-label" for="password">
+                                    <i class="fas fa-lock"></i>
+                                    Senha
+                                </label>
+                                <div class="input-with-icon">
+                                    <div class="icon">
+                                        <i class="fas fa-key"></i>
+                                    </div>
+                                    <input type="password" id="password" class="form-control" placeholder="Mínimo 6 caracteres" required>
+                                    <button type="button" class="password-toggle" data-target="password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="password-strength">
+                                    <div class="strength-bar">
+                                        <div class="strength-fill" id="strengthBar"></div>
+                                    </div>
+                                    <div class="strength-text">
+                                        <span id="strengthText">Senha muito fraca</span>
+                                        <span id="strengthScore">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="form-group">
+                                <label class="form-label" for="confirmPassword">
+                                    <i class="fas fa-lock"></i>
+                                    Confirmar Senha
+                                </label>
+                                <div class="input-with-icon">
+                                    <div class="icon">
+                                        <i class="fas fa-key"></i>
+                                    </div>
+                                    <input type="password" id="confirmPassword" class="form-control" placeholder="Digite a senha novamente" required>
+                                    <button type="button" class="password-toggle" data-target="confirmPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Navigation -->
+                        <div class="form-navigation">
+                            <button class="btn btn-secondary btn-prev" disabled>
+                                <i class="fas fa-arrow-left"></i>
+                                Anterior
+                            </button>
+                            <button class="btn btn-primary btn-next" data-next="2">
+                                Próximo
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Plan -->
+                    <div class="form-section" id="step-2">
+                        <h2 class="form-title">
+                            <i class="fas fa-crown"></i>
+                            Escolha seu Plano
+                        </h2>
+
+                        <div class="plan-selector">
+                            <!-- Free Plan -->
+                            <div class="plan-card plan-free selected" data-plan="free">
+                                <div class="plan-badge">POPULAR</div>
+                                <div class="plan-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h3 class="plan-name">Free</h3>
+                                <div class="plan-price">R$ 0<span>/mês</span></div>
+                                <ul class="plan-features">
+                                    <li><i class="fas fa-check"></i> 10 downloads por dia</li>
+                                    <li><i class="fas fa-check"></i> Qualidade até 720p</li>
+                                    <li><i class="fas fa-check"></i> Suporte básico</li>
+                                    <li><i class="fas fa-check"></i> Histórico de 30 dias</li>
+                                </ul>
+                            </div>
+
+                            <!-- Pro Plan -->
+                            <div class="plan-card plan-pro" data-plan="pro">
+                                <div class="plan-badge">RECOMENDADO</div>
+                                <div class="plan-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <h3 class="plan-name">Pro</h3>
+                                <div class="plan-price">R$ 9,90<span>/mês</span></div>
+                                <ul class="plan-features">
+                                    <li><i class="fas fa-check"></i> Downloads ilimitados</li>
+                                    <li><i class="fas fa-check"></i> Qualidade 4K & 320kbps</li>
+                                    <li><i class="fas fa-check"></i> Suporte prioritário</li>
+                                    <li><i class="fas fa-check"></i> Histórico ilimitado</li>
+                                    <li><i class="fas fa-check"></i> Downloads em massa</li>
+                                    <li><i class="fas fa-check"></i> Sem propagandas</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Navigation -->
+                        <div class="form-navigation">
+                            <button class="btn btn-secondary btn-prev" data-prev="1">
+                                <i class="fas fa-arrow-left"></i>
+                                Anterior
+                            </button>
+                            <button class="btn btn-primary btn-next" data-next="3">
+                                Próximo
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Terms -->
+                    <div class="form-section" id="step-3">
+                        <h2 class="form-title">
+                            <i class="fas fa-file-contract"></i>
+                            Termos e Condições
+                        </h2>
+
+                        <div class="terms-agreement">
+                            <div class="terms-checkbox">
+                                <input type="checkbox" id="agreeTerms" required>
+                                <label for="agreeTerms" class="terms-label">
+                                    Eu li e concordo com os 
+                                    <a href="/terms.html" target="_blank">Termos de Uso</a> e 
+                                    <a href="#" target="_blank">Política de Privacidade</a> do YouTube Downloader PRO. 
+                                    Estou ciente de que sou responsável pelo uso adequado do conteúdo baixado.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Email Updates -->
+                        <div class="terms-agreement" style="margin-top: 20px;">
+                            <div class="terms-checkbox">
+                                <input type="checkbox" id="emailUpdates" checked>
+                                <label for="emailUpdates" class="terms-label">
+                                    Desejo receber atualizações sobre novos recursos, dicas e ofertas especiais por e-mail.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Navigation -->
+                        <div class="form-navigation">
+                            <button class="btn btn-secondary btn-prev" data-prev="2">
+                                <i class="fas fa-arrow-left"></i>
+                                Anterior
+                            </button>
+                            <button class="btn btn-success btn-submit" type="submit">
+                                <i class="fas fa-check"></i>
+                                Criar Conta
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div class="success-message" id="successMessage">
+                        <div class="success-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h2>Conta Criada!</h2>
+                        <p>Sua conta foi criada com sucesso. Você será redirecionado em instantes...</p>
+                        <div class="loading-spinner" style="width: 40px; height: 40px; border-width: 2px;"></div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="register-footer">
+                    <p>
+                        Já tem uma conta?
+                        <a href="/login.html">Faça login aqui</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== REGISTER SYSTEM ====================
+        class RegisterSystem {
+            constructor() {
+                this.currentStep = 1;
+                this.totalSteps = 3;
+                this.userData = {
+                    username: '',
+                    email: '',
+                    password: '',
+                    plan: 'free',
+                    agreeTerms: false,
+                    emailUpdates: true
+                };
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.updateStepIndicator();
+                this.checkAuthStatus();
+            }
+
+            setupEventListeners() {
+                // Password toggle
+                document.querySelectorAll('.password-toggle').forEach(btn => {
+                    btn.addEventListener('click', () => this.togglePassword(btn));
+                });
+
+                // Form inputs
+                document.getElementById('username').addEventListener('input', (e) => {
+                    this.userData.username = e.target.value;
+                    this.validateUsername();
+                });
+
+                document.getElementById('email').addEventListener('input', (e) => {
+                    this.userData.email = e.target.value;
+                    this.validateEmail();
+                });
+
+                document.getElementById('password').addEventListener('input', (e) => {
+                    this.userData.password = e.target.value;
+                    this.checkPasswordStrength();
+                    this.validatePassword();
+                });
+
+                document.getElementById('confirmPassword').addEventListener('input', (e) => {
+                    this.validateConfirmPassword();
+                });
+
+                // Plan selection
+                document.querySelectorAll('.plan-card').forEach(card => {
+                    card.addEventListener('click', () => this.selectPlan(card));
+                });
+
+                // Terms checkbox
+                document.getElementById('agreeTerms').addEventListener('change', (e) => {
+                    this.userData.agreeTerms = e.target.checked;
+                });
+
+                // Email updates checkbox
+                document.getElementById('emailUpdates').addEventListener('change', (e) => {
+                    this.userData.emailUpdates = e.target.checked;
+                });
+
+                // Navigation buttons
+                document.querySelectorAll('.btn-next').forEach(btn => {
+                    btn.addEventListener('click', () => this.nextStep());
+                });
+
+                document.querySelectorAll('.btn-prev').forEach(btn => {
+                    btn.addEventListener('click', () => this.prevStep());
+                });
+
+                // Submit button
+                document.querySelector('.btn-submit').addEventListener('click', () => this.submitRegistration());
+
+                // Keyboard shortcuts
+                document.addEventListener('keydown', (e) => this.handleKeyboardShortcuts(e));
+            }
+
+            // ==================== STEP MANAGEMENT ====================
+            nextStep() {
+                if (!this.validateCurrentStep()) return;
+                
+                this.currentStep++;
+                this.updateStepIndicator();
+                this.showStep(this.currentStep);
+            }
+
+            prevStep() {
+                this.currentStep--;
+                this.updateStepIndicator();
+                this.showStep(this.currentStep);
+            }
+
+            showStep(step) {
+                // Hide all steps
+                document.querySelectorAll('.form-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show current step
+                const stepElement = document.getElementById(`step-${step}`);
+                if (stepElement) {
+                    stepElement.classList.add('active');
+                }
+                
+                // Update navigation buttons
+                this.updateNavigationButtons();
+            }
+
+            updateStepIndicator() {
+                // Update step numbers
+                document.querySelectorAll('.step').forEach((step, index) => {
+                    const stepNumber = index + 1;
+                    if (stepNumber === this.currentStep) {
+                        step.classList.add('active');
+                    } else if (stepNumber < this.currentStep) {
+                        step.classList.remove('active');
+                        step.classList.add('completed');
+                    } else {
+                        step.classList.remove('active', 'completed');
+                    }
+                });
+            }
+
+            updateNavigationButtons() {
+                const prevBtn = document.querySelector('.btn-prev');
+                const nextBtn = document.querySelector('.btn-next');
+                const submitBtn = document.querySelector('.btn-submit');
+                
+                // Previous button
+                prevBtn.disabled = this.currentStep === 1;
+                prevBtn.dataset.prev = this.currentStep - 1;
+                
+                // Next/Submit buttons
+                if (this.currentStep === this.totalSteps) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'flex';
+                } else {
+                    nextBtn.style.display = 'flex';
+                    submitBtn.style.display = 'none';
+                    nextBtn.dataset.next = this.currentStep + 1;
+                }
+            }
+
+            // ==================== VALIDATION ====================
+            validateCurrentStep() {
+                switch (this.currentStep) {
+                    case 1:
+                        return this.validateStep1();
+                    case 2:
+                        return this.validateStep2();
+                    case 3:
+                        return this.validateStep3();
+                    default:
+                        return true;
+                }
+            }
+
+            validateStep1() {
+                let isValid = true;
+                
+                // Username validation
+                if (!this.validateUsername()) isValid = false;
+                
+                // Email validation
+                if (!this.validateEmail()) isValid = false;
+                
+                // Password validation
+                if (!this.validatePassword()) isValid = false;
+                
+                // Confirm password validation
+                if (!this.validateConfirmPassword()) isValid = false;
+                
+                return isValid;
+            }
+
+            validateUsername() {
+                const username = this.userData.username;
+                const minLength = 3;
+                const maxLength = 20;
+                const usernameRegex = /^[a-zA-Z0-9_]+$/;
+                
+                if (!username) {
+                    this.showFieldError('username', 'Nome de usuário é obrigatório');
+                    return false;
+                }
+                
+                if (username.length < minLength) {
+                    this.showFieldError('username', `Mínimo ${minLength} caracteres`);
+                    return false;
+                }
+                
+                if (username.length > maxLength) {
+                    this.showFieldError('username', `Máximo ${maxLength} caracteres`);
+                    return false;
+                }
+                
+                if (!usernameRegex.test(username)) {
+                    this.showFieldError('username', 'Use apenas letras, números e underline');
+                    return false;
+                }
+                
+                this.clearFieldError('username');
+                return true;
+            }
+
+            validateEmail() {
+                const email = this.userData.email;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!email) {
+                    this.showFieldError('email', 'E-mail é obrigatório');
+                    return false;
+                }
+                
+                if (!emailRegex.test(email)) {
+                    this.showFieldError('email', 'E-mail inválido');
+                    return false;
+                }
+                
+                this.clearFieldError('email');
+                return true;
+            }
+
+            validatePassword() {
+                const password = this.userData.password;
+                
+                if (!password) {
+                    this.showFieldError('password', 'Senha é obrigatória');
+                    return false;
+                }
+                
+                if (password.length < 6) {
+                    this.showFieldError('password', 'Mínimo 6 caracteres');
+                    return false;
+                }
+                
+                this.clearFieldError('password');
+                return true;
+            }
+
+            validateConfirmPassword() {
+                const password = this.userData.password;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (!confirmPassword) {
+                    this.showFieldError('confirmPassword', 'Confirme sua senha');
+                    return false;
+                }
+                
+                if (password !== confirmPassword) {
+                    this.showFieldError('confirmPassword', 'As senhas não coincidem');
+                    return false;
+                }
+                
+                this.clearFieldError('confirmPassword');
+                return true;
+            }
+
+            validateStep2() {
+                // Always valid - plan selection is optional with default
+                return true;
+            }
+
+            validateStep3() {
+                if (!this.userData.agreeTerms) {
+                    alert('Você deve aceitar os termos e condições para continuar.');
+                    return false;
+                }
+                
+                return true;
+            }
+
+            // ==================== PASSWORD STRENGTH ====================
+            checkPasswordStrength() {
+                const password = this.userData.password;
+                let strength = 0;
+                let text = 'Muito fraca';
+                
+                if (password.length >= 6) strength += 20;
+                if (password.length >= 8) strength += 20;
+                if (/[A-Z]/.test(password)) strength += 20;
+                if (/[0-9]/.test(password)) strength += 20;
+                if (/[^A-Za-z0-9]/.test(password)) strength += 20;
+                
+                strength = Math.min(strength, 100);
+                
+                // Update strength bar
+                const strengthBar = document.getElementById('strengthBar');
+                const strengthText = document.getElementById('strengthText');
+                const strengthScore = document.getElementById('strengthScore');
+                
+                if (strength <= 20) {
+                    text = 'Muito fraca';
+                    strengthBar.className = 'strength-fill strength-weak';
+                } else if (strength <= 40) {
+                    text = 'Fraca';
+                    strengthBar.className = 'strength-fill strength-weak';
+                } else if (strength <= 60) {
+                    text = 'Média';
+                    strengthBar.className = 'strength-fill strength-medium';
+                } else if (strength <= 80) {
+                    text = 'Forte';
+                    strengthBar.className = 'strength-fill strength-good';
+                } else {
+                    text = 'Muito forte';
+                    strengthBar.className = 'strength-fill strength-strong';
+                }
+                
+                strengthBar.style.width = `${strength}%`;
+                strengthText.textContent = text;
+                strengthScore.textContent = `${strength}%`;
+            }
+
+            // ==================== PLAN SELECTION ====================
+            selectPlan(card) {
+                // Remove selection from all cards
+                document.querySelectorAll('.plan-card').forEach(c => {
+                    c.classList.remove('selected');
+                });
+                
+                // Add selection to clicked card
+                card.classList.add('selected');
+                this.userData.plan = card.dataset.plan;
+                
+                // Add visual feedback
+                card.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 300);
+            }
+
+            // ==================== FORM SUBMISSION ====================
+            async submitRegistration() {
+                if (!this.validateStep3()) return;
+                
+                // Show loading
+                this.setLoading(true);
+                
+                try {
+                    const response = await fetch('/api/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            username: this.userData.username,
+                            email: this.userData.email,
+                            password: this.userData.password,
+                            plan: this.userData.plan
+                        }),
+                        credentials: 'include'
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok && data.success) {
+                        // Show success message
+                        this.showSuccess();
+                        
+                        // Save user data
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        
+                        // Redirect to dashboard
+                        setTimeout(() => {
+                            window.location.href = '/dashboard.html';
+                        }, 3000);
+                    } else {
+                        throw new Error(data.error || 'Erro ao criar conta');
+                    }
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    alert(error.message || 'Erro ao criar conta. Tente novamente.');
+                    this.setLoading(false);
+                }
+            }
+
+            // ==================== UI HELPERS ====================
+            showFieldError(fieldId, message) {
+                const field = document.getElementById(fieldId);
+                const formGroup = field.closest('.form-group');
+                
+                // Create or update error message
+                let errorElement = formGroup.querySelector('.field-error');
+                if (!errorElement) {
+                    errorElement = document.createElement('div');
+                    errorElement.className = 'field-error';
+                    formGroup.appendChild(errorElement);
+                }
+                
+                errorElement.textContent = message;
+                errorElement.style.color = 'var(--danger)';
+                errorElement.style.fontSize = '0.875rem';
+                errorElement.style.marginTop = '8px';
+                
+                // Add error styling to field
+                field.style.borderColor = 'var(--danger)';
+            }
+
+            clearFieldError(fieldId) {
+                const field = document.getElementById(fieldId);
+                const formGroup = field.closest('.form-group');
+                const errorElement = formGroup.querySelector('.field-error');
+                
+                if (errorElement) {
+                    errorElement.remove();
+                }
+                
+                field.style.borderColor = '';
+            }
+
+            showSuccess() {
+                // Hide all form sections
+                document.querySelectorAll('.form-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+            }
+
+            setLoading(loading) {
+                const submitBtn = document.querySelector('.btn-submit');
+                if (loading) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Criando conta...';
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> Criar Conta';
+                }
+            }
+
+            togglePassword(button) {
+                const targetId = button.dataset.target;
+                const passwordInput = document.getElementById(targetId);
+                const icon = button.querySelector('i');
+                
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            }
+
+            // ==================== KEYBOARD SHORTCUTS ====================
+            handleKeyboardShortcuts(e) {
+                // Next step with Ctrl+Right or Cmd+Right
+                if ((e.ctrlKey || e.metaKey) && e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    this.nextStep();
+                }
+                
+                // Previous step with Ctrl+Left or Cmd+Left
+                if ((e.ctrlKey || e.metaKey) && e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    this.prevStep();
+                }
+                
+                // Submit with Ctrl+Enter or Cmd+Enter
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    if (this.currentStep === this.totalSteps) {
+                        this.submitRegistration();
+                    } else {
+                        this.nextStep();
+                    }
+                }
+            }
+
+            // ==================== AUTH CHECK ====================
+            async checkAuthStatus() {
+                try {
+                    const response = await fetch('/api/verify');
+                    const data = await response.json();
+                    
+                    if (data.authenticated) {
+                        alert('Você já está logado! Redirecionando...');
+                        window.location.href = '/dashboard.html';
+                    }
+                } catch (error) {
+                    console.log('Not authenticated');
+                }
+            }
+        }
+
+        // Initialize the register system
+        document.addEventListener('DOMContentLoaded', () => {
+            window.registerSystem = new RegisterSystem();
+        });
+    </script>
+</body>
+</html>

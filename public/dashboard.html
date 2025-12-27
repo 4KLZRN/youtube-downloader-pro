@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | YouTube Downloader PRO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/theme.css">
+    <style>
+        /* ==================== DASHBOARD LAYOUT ==================== */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            background: var(--youtube-dark);
+        }
+
+        /* ==================== SIDEBAR ==================== */
+        .sidebar {
+            width: 280px;
+            background: rgba(15, 15, 15, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Sidebar Header */
+        .sidebar-header {
+            padding: 30px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .brand-logo i {
+            font-size: 2.5rem;
+            color: var(--youtube-red);
+            animation: pulse 3s infinite;
+        }
+
+        .brand-logo h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--youtube-text), var(--youtube-red-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* User Profile */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .user-profile:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .user-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--youtube-red);
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-avatar .initials {
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--youtube-text);
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: var(--youtube-text-secondary);
+            margin-bottom: 6px;
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-plan {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            background: rgba(62, 166, 255, 0.2);
+            color: var(--success);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Sidebar Menu */
+        .sidebar-menu {
+            flex: 1;
+            padding: 25px 20px;
+            overflow-y: auto;
+        }
+
+        .menu-section {
+            margin-bottom: 30px;
+        }
+
+        .menu-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--youtube-text-secondary);
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 20px;
+            color: var(--youtube-text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius);
+            margin-bottom: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--youtube-text);
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: rgba(255, 0, 0, 0.1);
+            color: var(--youtube-red);
+            border-left: 4px solid var(--youtube-red);
+        }
+
+        .menu-item i {
+            width: 24px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .menu-item span {
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .menu-badge {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .storage-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .storage-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--youtube-text);
+        }
+
+        .storage-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .storage-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+            width: 35%;
+        }
+
+        .storage-text {
+            font-size: 0.85rem;
+            color: var(--youtube-text-secondary);
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--youtube-text);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-title i {
+            color: var(--youtube-red);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            position: relative;
+            width: 400px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            color: var(--youtube-text);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--youtube-red);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--youtube-text-secondary);
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            color: var(--youtube-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--youtube-red);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* User Menu Dropdown */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 280px;
+            background: var(--gradient-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            padding: 20px;
+            margin-top: 15px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+            z-index: 1000;
+        }
+
+        .user-menu:hover .user-dropdown {
+            display: block;
+        }
+
+        .dropdown-header {
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: var(--youtube-text);
+            text-decoration: none;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--youtube-red);
+        }
+
+        /* ==================== DASHBOARD CONTENT ==================== */
+        .dashboard-content {
+            padding: 40px;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background: var(--gradient-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.1) 0%, transparent 70%);
+        }
+
+        .welcome-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--youtube-text);
+        }
+
+        .welcome-title span {
+            background: linear-gradient(45deg, var(--youtube-red), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.1rem;
+            color: var(--youtube-text-secondary);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--gradient-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--youtube-red);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .stat-icon.downloads { background: rgba(255, 0, 0, 0.1); color: var(--youtube-red); }
+        .stat-icon.storage { background: rgba(62, 166, 255, 0.1); color: var(--success); }
+        .stat-icon.time { background: rgba(255, 214, 0, 0.1); color: var(--warning); }
+        .stat-icon.quality { background: rgba(106, 27, 154, 0.1); color: #6A1B9A; }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .trend-up { color: #00C853; }
+        .trend-down { color: var(--danger); }
+
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: var(--youtube-text);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--youtube-text-secondary);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .action-card {
+            background: var(--gradient-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 35px 30px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--youtube-red);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, rgba(40, 40, 40, 0.8), rgba(255, 0, 0, 0.1));
+        }
+
+        .action-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            color: var(--youtube-red);
+            transition: var(--transition);
+        }
+
+        .action-card:hover .action-icon {
+            background: var(--gradient-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .action-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--youtube-text);
+        }
+
+        .action-description {
+            font-size: 0.95rem;
+            color: var(--youtube-text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Recent Downloads */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--youtube-text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--youtube-red);
+        }
+
+        .view-all {
+            color: var(--success);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            gap: 12px;
+            color: var(--info);
+        }
+
+        /* Downloads Grid */
+        .downloads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .download-card {
+            background: var(--gradient-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            transition: var(--transition);
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--youtube-red);
+            box-shadow: var(--shadow);
+        }
+
+        .download-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .download-thumbnail {
+            width: 80px;
+            height: 45px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .download-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .download-info {
+            flex: 1;
+            padding-left: 15px;
+        }
+
+        .download-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--youtube-text);
+            margin-bottom: 5px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .download-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--youtube-text-secondary);
+        }
+
+        .download-format {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .format-video { background: rgba(255, 0, 0, 0.1); color: var(--youtube-red); }
+        .format-audio { background: rgba(62, 166, 255, 0.1); color: var(--success); }
+
+        .download-stats {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--youtube-text);
+            margin-bottom: 4px;
+        }
+
+        .stat-item-label {
+            font-size: 0.8rem;
+            color: var(--youtube-text-secondary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .empty-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 3rem;
+            color: var(--youtube-text-secondary);
+        }
+
+        /* ==================== MODALS ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--gradient-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-header {
+            padding: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--youtube-text);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--youtube-text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--youtube-red);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 90px;
+                padding: 0;
+            }
+            
+            .sidebar-header {
+                padding: 30px 20px;
+            }
+            
+            .brand-logo h1,
+            .user-info,
+            .menu-item span,
+            .menu-badge,
+            .menu-title,
+            .storage-info {
+                display: none;
+            }
+            
+            .brand-logo {
+                justify-content: center;
+            }
+            
+            .user-profile {
+                justify-content: center;
+                padding: 20px 10px;
+            }
+            
+            .user-avatar {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .menu-item {
+                padding: 20px;
+                justify-content: center;
+            }
+            
+            .main-content {
+                margin-left: 90px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-content {
+                padding: 30px 20px;
+            }
+            
+            .top-bar {
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .stats-grid,
+            .quick-actions,
+            .downloads-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-banner {
+                padding: 30px;
+            }
+            
+            .welcome-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 45px;
+                height: 45px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: var(--radius);
+                color: var(--youtube-text);
+                cursor: pointer;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Header -->
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <i class="fab fa-youtube"></i>
+                    <h1>YT PRO</h1>
+                </div>
+                
+                <!-- User Profile -->
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar" id="userAvatar">
+                        <div class="initials">U</div>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Usuário</div>
+                        <span class="user-email" id="userEmail">usuario@email.com</span>
+                        <div class="user-plan" id="userPlan">FREE</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <nav class="sidebar-menu">
+                <!-- Main Section -->
+                <div class="menu-section">
+                    <div class="menu-title">Principal</div>
+                    <a href="/dashboard.html" class="menu-item active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/" class="menu-item">
+                        <i class="fas fa-download"></i>
+                        <span>Downloader</span>
+                        <span class="menu-badge">NOVO</span>
+                    </a>
+                    <a href="#" class="menu-item" id="quickDownloadBtn">
+                        <i class="fas fa-bolt"></i>
+                        <span>Download Rápido</span>
+                    </a>
+                </div>
+
+                <!-- Downloads Section -->
+                <div class="menu-section">
+                    <div class="menu-title">Downloads</div>
+                    <a href="#" class="menu-item" id="historyBtn">
+                        <i class="fas fa-history"></i>
+                        <span>Histórico</span>
+                    </a>
+                    <a href="#" class="menu-item" id="queueBtn">
+                        <i class="fas fa-list"></i>
+                        <span>Fila de Downloads</span>
+                        <span class="menu-badge" id="queueCount">0</span>
+                    </a>
+                    <a href="#" class="menu-item" id="batchDownloadBtn">
+                        <i class="fas fa-layer-group"></i>
+                        <span>Download em Massa</span>
+                    </a>
+                    <a href="#" class="menu-item" id="scheduleBtn">
+                        <i class="fas fa-clock"></i>
+                        <span>Agendados</span>
+                    </a>
+                </div>
+
+                <!-- Account Section -->
+                <div class="menu-section">
+                    <div class="menu-title">Conta</div>
+                    <a href="/settings.html" class="menu-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </a>
+                    <a href="#" class="menu-item" id="upgradeBtn">
+                        <i class="fas fa-crown"></i>
+                        <span>Upgrade para Pro</span>
+                    </a>
+                    <a href="/contact.html" class="menu-item">
+                        <i class="fas fa-headset"></i>
+                        <span>Suporte</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Footer -->
+            <div class="sidebar-footer">
+                <div class="storage-info">
+                    <div class="storage-label">
+                        <span>Armazenamento</span>
+                        <span>35%</span>
+                    </div>
+                    <div class="storage-bar">
+                        <div class="storage-fill"></div>
+                    </div>
+                    <div class="storage-text">3.5 GB de 10 GB usados</div>
+                </div>
+                <button class="btn btn-danger btn-block" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair da Conta</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="left-section">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </h1>
+                </div>
+
+                <div class="right-section">
+                    <div class="search-bar">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Pesquisar vídeos, histórico...">
+                    </div>
+                    
+                    <div class="top-actions">
+                        <button class="action-btn" id="themeToggle" title="Alternar tema">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        
+                        <button class="action-btn" id="notificationsBtn" title="Notificações">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notificationCount">3</span>
+                        </button>
+                        
+                        <div class="user-menu">
+                            <button class="action-btn" id="userMenuBtn" title="Menu do usuário">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="user-dropdown">
+                                <div class="dropdown-header">
+                                    <div class="user-name" style="margin-bottom: 5px;">Usuário</div>
+                                    <div class="user-email" style="font-size: 0.9rem;">usuario@email.com</div>
+                                </div>
+                                <a href="/settings.html" class="dropdown-item">
+                                    <i class="fas fa-cog"></i>
+                                    Configurações
+                                </a>
+                                <a href="#" class="dropdown-item" id="profileBtn">
+                                    <i class="fas fa-user"></i>
+                                    Meu Perfil
+                                </a>
+                                <a href="#" class="dropdown-item" id="helpBtn">
+                                    <i class="fas fa-question-circle"></i>
+                                    Ajuda
+                                </a>
+                                <div style="height: 1px; background: rgba(255,255,255,0.1); margin: 10px 0;"></div>
+                                <a href="#" class="dropdown-item" id="dropdownLogoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Sair
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Welcome Banner -->
+                <section class="welcome-banner">
+                    <h1 class="welcome-title">
+                        Olá, <span id="greetingName">Usuário</span>! 👋
+                    </h1>
+                    <p class="welcome-subtitle">
+                        Bem-vindo de volta ao YouTube Downloader PRO. Continue baixando seus vídeos favoritos com qualidade e velocidade.
+                    </p>
+                    <div class="flex gap-4">
+                        <button class="btn btn-primary btn-lg" onclick="window.location.href='/'">
+                            <i class="fas fa-download"></i>
+                            Novo Download
+                        </button>
+                        <button class="btn btn-secondary btn-lg" id="quickStatsBtn">
+                            <i class="fas fa-chart-line"></i>
+                            Ver Estatísticas
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Stats Grid -->
+                <section class="stats-grid" id="statsGrid">
+                    <!-- Stats will be loaded dynamically -->
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <div class="action-card" onclick="window.location.href='/'">
+                        <div class="action-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h3 class="action-title">Download Rápido</h3>
+                        <p class="action-description">
+                            Cole uma URL e baixe instantaneamente em qualquer qualidade
+                        </p>
+                    </div>
+                    
+                    <div class="action-card" id="batchActionBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3 class="action-title">Download em Massa</h3>
+                        <p class="action-description">
+                            Baixe playlists inteiras ou múltiplos vídeos de uma vez
+                        </p>
+                    </div>
+                    
+                    <div class="action-card" id="scheduleActionBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="action-title">Agendar</h3>
+                        <p class="action-description">
+                            Programe downloads para horários específicos automaticamente
+                        </p>
+                    </div>
+                    
+                    <div class="action-card" onclick="window.location.href='/settings.html'">
+                        <div class="action-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="action-title">Personalizar</h3>
+                        <p class="action-description">
+                            Mude temas, configurações e preferências do aplicativo
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Recent Downloads -->
+                <section class="recent-downloads">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-history"></i>
+                            Downloads Recentes
+                        </h2>
+                        <a href="#" class="view-all" id="viewAllHistory">
+                            Ver todos
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="downloads-grid" id="recentDownloads">
+                        <!-- Downloads will be loaded dynamically -->
+                    </div>
+                </section>
+
+                <!-- Statistics Section -->
+                <section class="statistics-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-chart-bar"></i>
+                            Estatísticas Detalhadas
+                        </h2>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <!-- Detailed stats will be loaded dynamically -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div class="modal-overlay" id="notificationsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-bell"></i>
+                    Notificações
+                </h3>
+                <button class="modal-close" id="closeNotifications">&times;</button>
+            </div>
+            <div class="modal-body" id="notificationsList">
+                <!-- Notifications will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Download Modal -->
+    <div class="modal-overlay" id="quickDownloadModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-bolt"></i>
+                    Download Rápido
+                </h3>
+                <button class="modal-close" id="closeQuickDownload">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Cole a URL do YouTube</label>
+                    <input type="text" class="form-control" id="quickUrl" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+                <div class="flex gap-3" style="margin-top: 20px;">
+                    <button class="btn btn-primary btn-block" id="analyzeQuickUrl">
+                        <i class="fas fa-search"></i>
+                        Analisar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/auth.js"></script>
+    <script>
+        // ==================== DASHBOARD SYSTEM ====================
+        class DashboardSystem {
+            constructor() {
+                this.currentUser = null;
+                this.init();
+            }
+
+            async init() {
+                // Check authentication
+                await this.checkAuth();
+                
+                // Load user data
+                await this.loadUserData();
+                
+                // Initialize components
+                this.initComponents();
+                
+                // Load dashboard data
+                this.loadDashboardData();
+                
+                // Setup event listeners
+                this.setupEventListeners();
+            }
+
+            // ==================== AUTHENTICATION ====================
+            async checkAuth() {
+                try {
+                    const response = await fetch('/api/verify');
+                    const data = await response.json();
+                    
+                    if (!data.authenticated || !data.user) {
+                        window.location.href = '/login.html';
+                        return false;
+                    }
+                    
+                    this.currentUser = data.user;
+                    return true;
+                } catch (error) {
+                    console.error('Auth check error:', error);
+                    window.location.href = '/login.html';
+                    return false;
+                }
+            }
+
+            async loadUserData() {
+                if (!this.currentUser) return;
+                
+                // Update user info in sidebar
+                this.updateUserInfo();
+                
+                // Update greeting based on time
+                this.updateGreeting();
+            }
+
+            updateUserInfo() {
+                const user = this.currentUser;
+                
+                // Update avatar
+                const avatar = document.getElementById('userAvatar');
+                if (user.avatar) {
+                    avatar.innerHTML = `<img src="${user.avatar}" alt="${user.username}">`;
+                } else {
+                    const initials = user.username?.charAt(0).toUpperCase() || 'U';
+                    avatar.querySelector('.initials').textContent = initials;
+                    avatar.querySelector('.initials').style.background = this.getRandomGradient();
+                }
+                
+                // Update name and email
+                document.getElementById('userName').textContent = user.username || 'Usuário';
+                document.getElementById('userEmail').textContent = user.email;
+                document.getElementById('greetingName').textContent = user.username?.split(' ')[0] || 'Usuário';
+                
+                // Update plan
+                const planElement = document.getElementById('userPlan');
+                if (user.plan === 'pro') {
+                    planElement.textContent = 'PRO';
+                    planElement.style.background = 'linear-gradient(135deg, #3EA6FF, #1E88E5)';
+                } else {
+                    planElement.textContent = 'FREE';
+                }
+            }
+
+            updateGreeting() {
+                const hour = new Date().getHours();
+                let greeting = 'Olá';
+                
+                if (hour < 12) greeting = 'Bom dia';
+                else if (hour < 18) greeting = 'Boa tarde';
+                else greeting = 'Boa noite';
+                
+                document.getElementById('greetingName').textContent = `${greeting}, ${this.currentUser?.username?.split(' ')[0] || 'Usuário'}`;
+            }
+
+            getRandomGradient() {
+                const gradients = [
+                    'linear-gradient(135deg, #FF0000, #FF5252)',
+                    'linear-gradient(135deg, #3EA6FF, #1E88E5)',
+                    'linear-gradient(135deg, #00C853, #64DD17)',
+                    'linear-gradient(135deg, #FFD600, #FFAB00)',
+                    'linear-gradient(135deg, #AA00FF, #E040FB)'
+                ];
+                return gradients[Math.floor(Math.random() * gradients.length)];
+            }
+
+            // ==================== DASHBOARD DATA ====================
+            async loadDashboardData() {
+                await Promise.all([
+                    this.loadStats(),
+                    this.loadRecentDownloads(),
+                    this.loadNotifications()
+                ]);
+            }
+
+            async loadStats() {
+                try {
+                    const response = await fetch('/api/stats');
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        this.displayStats(data.stats);
+                    }
+                } catch (error) {
+                    console.error('Error loading stats:', error);
+                    this.displayDefaultStats();
+                }
+            }
+
+            displayStats(stats) {
+                const statsGrid = document.getElementById('statsGrid');
+                const statsData = [
+                    {
+                        icon: 'downloads',
+                        title: 'Downloads Hoje',
+                        value: stats.todayDownloads || '0',
+                        trend: '+12%',
+                        trendUp: true,
+                        description: 'Em relação a ontem'
+                    },
+                    {
+                        icon: 'storage',
+                        title: 'Espaço Usado',
+                        value: stats.totalSize || '0 GB',
+                        trend: '35%',
+                        trendUp: false,
+                        description: '3.5 GB de 10 GB'
+                    },
+                    {
+                        icon: 'time',
+                        title: 'Tempo Economizado',
+                        value: stats.totalTime || '0h',
+                        trend: '+2h',
+                        trendUp: true,
+                        description: 'Em downloads'
+                    },
+                    {
+                        icon: 'quality',
+                        title: 'Qualidade Média',
+                        value: stats.avgQuality || '720p',
+                        trend: 'HD',
+                        trendUp: true,
+                        description: 'Resolução preferida'
+                    }
+                ];
+                
+                statsGrid.innerHTML = statsData.map(stat => `
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon ${stat.icon}">
+                                <i class="fas fa-${stat.icon === 'downloads' ? 'download' : 
+                                                   stat.icon === 'storage' ? 'hdd' : 
+                                                   stat.icon === 'time' ? 'clock' : 'star'}"></i>
+                            </div>
+                            <div class="stat-trend ${stat.trendUp ? 'trend-up' : 'trend-down'}">
+                                <i class="fas fa-${stat.trendUp ? 'arrow-up' : 'arrow-down'}"></i>
+                                ${stat.trend}
+                            </div>
+                        </div>
+                        <div class="stat-value">${stat.value}</div>
+                        <div class="stat-label">${stat.title}</div>
+                        <div class="stat-description" style="font-size: 0.85rem; color: var(--youtube-text-secondary); margin-top: 8px;">
+                            ${stat.description}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            displayDefaultStats() {
+                const statsGrid = document.getElementById('statsGrid');
+                statsGrid.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon downloads">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="stat-trend trend-up">
+                                <i class="fas fa-arrow-up"></i> +12%
+                            </div>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Downloads Hoje</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon storage">
+                                <i class="fas fa-hdd"></i>
+                            </div>
+                            <div class="stat-trend trend-down">
+                                <i class="fas fa-arrow-down"></i> 35%
+                            </div>
+                        </div>
+                        <div class="stat-value">0 GB</div>
+                        <div class="stat-label">Espaço Usado</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon time">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-trend trend-up">
+                                <i class="fas fa-arrow-up"></i> +2h
+                            </div>
+                        </div>
+                        <div class="stat-value">0h</div>
+                        <div class="stat-label">Tempo Economizado</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon quality">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-trend trend-up">
+                                HD
+                            </div>
+                        </div>
+                        <div class="stat-value">720p</div>
+                        <div class="stat-label">Qualidade Média</div>
+                    </div>
+                `;
+            }
+
+            async loadRecentDownloads() {
+                try {
+                    const response = await fetch('/api/history?limit=4');
+                    const data = await response.json();
+                    
+                    if (data.success && data.history.length > 0) {
+                        this.displayRecentDownloads(data.history);
+                    } else {
+                        this.displayEmptyDownloads();
+                    }
+                } catch (error) {
+                    console.error('Error loading downloads:', error);
+                    this.displayEmptyDownloads();
+                }
+            }
+
+            displayRecentDownloads(downloads) {
+                const container = document.getElementById('recentDownloads');
+                
+                container.innerHTML = downloads.map(download => `
+                    <div class="download-card">
+                        <div class="download-header">
+                            <div class="download-thumbnail">
+                                ${download.thumbnail ? 
+                                    `<img src="${download.thumbnail}" alt="${download.title}">` :
+                                    `<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--youtube-text-secondary);">
+                                        <i class="fab fa-youtube"></i>
+                                    </div>`
+                                }
+                            </div>
+                            <div class="download-info">
+                                <div class="download-title" title="${download.title || 'Vídeo do YouTube'}">
+                                    ${download.title || 'Vídeo do YouTube'}
+                                </div>
+                                <div class="download-meta">
+                                    <span><i class="far fa-calendar"></i> ${this.formatDate(download.timestamp)}</span>
+                                    <span><i class="fas fa-weight-hanging"></i> ${download.size || '100 MB'}</span>
+                                </div>
+                            </div>
+                            <div class="download-format format-${download.format || 'video'}">
+                                ${download.format === 'audio' ? 'MP3' : 'MP4'}
+                            </div>
+                        </div>
+                        <div class="download-stats">
+                            <div class="stat-item">
+                                <div class="stat-item-value">${download.quality || '720p'}</div>
+                                <div class="stat-item-label">Qualidade</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-item-value">${download.duration || '5:30'}</div>
+                                <div class="stat-item-label">Duração</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-item-value">
+                                    <i class="fas fa-${download.status === 'completed' ? 'check-circle' : 'sync-alt'}"></i>
+                                </div>
+                                <div class="stat-item-label">Status</div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            displayEmptyDownloads() {
+                const container = document.getElementById('recentDownloads');
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h3 style="margin-bottom: 10px; color: var(--youtube-text);">Nenhum download ainda</h3>
+                        <p style="color: var(--youtube-text-secondary); margin-bottom: 25px;">
+                            Comece a baixar seus vídeos favoritos do YouTube
+                        </p>
+                        <button class="btn btn-primary" onclick="window.location.href='/'">
+                            <i class="fas fa-bolt"></i>
+                            Fazer Primeiro Download
+                        </button>
+                    </div>
+                `;
+            }
+
+            async loadNotifications() {
+                try {
+                    const response = await fetch('/api/notifications');
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        this.updateNotificationCount(data.unread || 0);
+                    }
+                } catch (error) {
+                    console.error('Error loading notifications:', error);
+                }
+            }
+
+            updateNotificationCount(count) {
+                const badge = document.getElementById('notificationCount');
+                if (count > 0) {
+                    badge.textContent = count > 99 ? '99+' : count;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+
+            // ==================== UTILITIES ====================
+            formatDate(dateString) {
+                const date = new Date(dateString);
+                const now = new Date();
+                const diffMs = now - date;
+                const diffMins = Math.floor(diffMs / (1000 * 60));
+                const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+                const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                
+                if (diffMins < 60) return `Há ${diffMins} min`;
+                if (diffHours < 24) return `Há ${diffHours} h`;
+                if (diffDays === 1) return 'Ontem';
+                if (diffDays < 7) return `Há ${diffDays} dias`;
+                
+                return date.toLocaleDateString('pt-BR');
+            }
+
+            // ==================== MODAL MANAGEMENT ====================
+            openModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            // ==================== EVENT LISTENERS ====================
+            setupEventListeners() {
+                // Mobile menu toggle
+                document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+                    document.getElementById('sidebar').classList.toggle('active');
+                });
+
+                // Theme toggle
+                document.getElementById('themeToggle').addEventListener('click', () => {
+                    document.body.classList.toggle('light-theme');
+                    const icon = document.querySelector('#themeToggle i');
+                    icon.classList.toggle('fa-moon');
+                    icon.classList.toggle('fa-sun');
+                });
+
+                // Notifications
+                document.getElementById('notificationsBtn').addEventListener('click', () => {
+                    this.openModal('notificationsModal');
+                });
+
+                document.getElementById('closeNotifications').addEventListener('click', () => {
+                    this.closeModal('notificationsModal');
+                });
+
+                // Quick download
+                document.getElementById('quickDownloadBtn').addEventListener('click', () => {
+                    this.openModal('quickDownloadModal');
+                });
+
+                document.getElementById('closeQuickDownload').addEventListener('click', () => {
+                    this.closeModal('quickDownloadModal');
+                });
+
+                // Logout
+                document.getElementById('logoutBtn').addEventListener('click', () => this.logout());
+                document.getElementById('dropdownLogoutBtn').addEventListener('click', () => this.logout());
+
+                // Quick actions
+                document.getElementById('batchActionBtn').addEventListener('click', () => {
+                    alert('Download em massa - Em desenvolvimento');
+                });
+
+                document.getElementById('scheduleActionBtn').addEventListener('click', () => {
+                    alert('Agendamento - Em desenvolvimento');
+                });
+
+                // View all history
+                document.getElementById('viewAllHistory').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    alert('Histórico completo - Em desenvolvimento');
+                });
+
+                // Quick URL analyze
+                document.getElementById('analyzeQuickUrl').addEventListener('click', () => {
+                    const url = document.getElementById('quickUrl').value;
+                    if (url) {
+                        window.location.href = `/?url=${encodeURIComponent(url)}`;
+                    } else {
+                        alert('Por favor, cole uma URL do YouTube');
+                    }
+                });
+
+                // Close modals on overlay click
+                document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                    overlay.addEventListener('click', (e) => {
+                        if (e.target === overlay) {
+                            this.closeModal(overlay.id);
+                        }
+                    });
+                });
+
+                // Keyboard shortcuts
+                document.addEventListener('keydown', (e) => {
+                    // ESC to close modals
+                    if (e.key === 'Escape') {
+                        document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                            this.closeModal(modal.id);
+                        });
+                    }
+                    
+                    // Ctrl/Cmd + D for quick download
+                    if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
+                        e.preventDefault();
+                        this.openModal('quickDownloadModal');
+                        document.getElementById('quickUrl').focus();
+                    }
+                    
+                    // Ctrl/Cmd + N for notifications
+                    if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+                        e.preventDefault();
+                        this.openModal('notificationsModal');
+                    }
+                });
+            }
+
+            // ==================== LOGOUT ====================
+            async logout() {
+                try {
+                    await fetch('/api/logout', { method: 'POST' });
+                    localStorage.removeItem('user');
+                    window.location.href = '/login.html';
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    window.location.href = '/login.html';
+                }
+            }
+        }
+
+        // Initialize dashboard system
+        document.addEventListener('DOMContentLoaded', () => {
+            window.dashboard = new DashboardSystem();
+        });
+    </script>
+</body>
+</html>

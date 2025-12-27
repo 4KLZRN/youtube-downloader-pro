@@ -1,0 +1,18 @@
+{
+  "userSettings": {
+    "356f4f15-7800-4f7d-a345-4810e977fa1c": {
+      "theme": "default",
+      "autoDownload": false,
+      "notifications": true,
+      "language": "pt-BR",
+      "downloadPath": "downloads",
+      "concurrentDownloads": 3,
+      "defaultQuality": "720p",
+      "defaultFormat": "video",
+      "enableSounds": true,
+      "enableAnimations": true,
+      "darkMode": "light"
+    }
+  },
+  "appSettings": {}
+}

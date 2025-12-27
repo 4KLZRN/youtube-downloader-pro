@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Uso - YT Downloader Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #FF0000;
+            --primary-dark: #CC0000;
+            --secondary: #282828;
+            --light: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --gray: #909090;
+            --dark: #0F0F0F;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: var(--radius);
+            color: var(--light);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Conteúdo */
+        .terms-content {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .terms-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .terms-header h1 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+        }
+
+        .last-updated {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .terms-section {
+            margin-bottom: 35px;
+        }
+
+        .terms-section h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terms-section h2 i {
+            color: var(--primary);
+        }
+
+        .terms-section p {
+            margin-bottom: 15px;
+            color: var(--secondary);
+            line-height: 1.8;
+        }
+
+        .terms-section ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .terms-section li {
+            margin-bottom: 10px;
+            color: var(--secondary);
+            line-height: 1.7;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .warning-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .important-note {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .important-note h3 {
+            color: #155724;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--light);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            margin-top: 30px;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--light);
+        }
+
+        .footer-logo i {
+            color: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-link:hover {
+            color: var(--light);
+        }
+
+        .footer-disclaimer {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 25px;
+        }
+
+        .developer-info {
+            color: #FF6B6B;
+            font-weight: 600;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        .copyright {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Botão Voltar */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            gap: 12px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .terms-content {
+                padding: 30px 20px;
+            }
+            
+            .terms-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .terms-section h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fab fa-youtube"></i>
+                <h1>YT Downloader Pro</h1>
+            </div>
+            <p class="tagline">Termos de Uso e Políticas</p>
+        </header>
+
+        <!-- Botão Voltar -->
+        <a href="/" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Voltar para o Downloader
+        </a>
+
+        <!-- Conteúdo dos Termos -->
+        <div class="terms-content">
+            <div class="terms-header">
+                <h1>Termos de Uso do YT Downloader Pro</h1>
+                <p class="last-updated">Última atualização: 26 de Dezembro de 2025</p>
+            </div>
+
+            <div class="terms-section">
+                <h2><i class="fas fa-gavel"></i> 1. Aceitação dos Termos</h2>
+                <p>Ao acessar e utilizar o YT Downloader Pro, você concorda em cumprir e estar vinculado a estes Termos de Uso. Se você não concordar com qualquer parte destes termos, não utilize nosso serviço.</p>
+            </div>
+
+            <div class="terms-section">
+                <h2><i class="fas fa-balance-scale"></i> 2. Uso Apropriado</h2>
+                <p>O YT Downloader Pro é fornecido apenas para fins educacionais e de uso pessoal. Você concorda em:</p>
+                <ul>
+                    <li>Respeitar os direitos autorais e as leis de propriedade intelectual</li>
+                    <li>Utilizar o serviço apenas para conteúdo que você possui ou tem permissão para baixar</li>
+                    <li>Não utilizar o serviço para fins comerciais sem autorização prévia</li>
+                    <li>Não distribuir conteúdo protegido por direitos autorais</li>
+                    <li>Não utilizar o serviço para atividades ilegais</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h3><i class="fas fa-exclamation-triangle"></i> Aviso Importante</h3>
+                <p>O download de conteúdo protegido por direitos autorais sem permissão é ilegal em muitos países. O YT Downloader Pro não se responsabiliza pelo uso indevido do serviço. O usuário é inteiramente responsável pelo conteúdo que baixa e como o utiliza.</p>
+            </div>
+
+            <div class="terms-section">
+                <h2><i class="fas fa-shield-alt"></i> 3. Isenção de Responsabilidade</h2>
+                <p>O YT Downloader Pro é fornecido "no estado em que se encontra", sem garantias de qualquer tipo. Não garantimos que:</p>
+                <ul>
+                    <li>O serviço estará sempre disponível ou livre de erros</li>
+                    <li>Os resultados obtidos através do serviço serão precisos ou confiáveis</li>
+                    <li>A qualidade de qualquer conteúdo baixado atenderá às suas expectativas</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h2><i class="fas fa-database"></i> 4. Privacidade e Dados</h2>
+                <p>Respeitamos sua privacidade:</p>
+                <ul>
+                    <li>Não coletamos informações pessoais identificáveis</li>
+                    <li>Os links do YouTube processados não são armazenados permanentemente</li>
+                    <li>Os arquivos baixados são automaticamente removidos após um período</li>
+                    <li>Não compartilhamos dados com terceiros</li>
+                </ul>
+            </div>
+
+            <div class="important-note">
+                <h3><i class="fas fa-info-circle"></i> Uso Educacional</h3>
+                <p>Este serviço é ideal para estudantes, pesquisadores e educadores que precisam acessar conteúdo educacional do YouTube para fins de estudo e pesquisa. Sempre cite os autores originais ao usar conteúdo baixado para trabalhos acadêmicos.</p>
+            </div>
+
+            <div class="terms-section">
+                <h2><i class="fas fa-ban"></i> 5. Restrições de Conteúdo</h2>
+                <p>Você NÃO pode usar o YT Downloader Pro para:</p>
+                <ul>
+                    <li>Conteúdo privado do YouTube (requer login)</li>
+                    <li>Conteúdo com restrição de idade</li>
+                    <li>Vídeos com direitos autorais restritos</li>
+                    <li>Conteúdo ilegal ou prejudicial</li>
+                    <li>Distribuição comercial de conteúdo protegido</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h2><i class="fas fa-code"></i> 6. Desenvolvedor</h2>
+                <p>O YT Downloader Pro foi desenvolvido com ❤️ por <strong>AKIRA</strong>. Este é um projeto de código aberto voltado para a comunidade.</p>
+                <p>Para suporte técnico, sugestões ou reportar problemas:</p>
+                <ul>
+                    <li>E-mail: franciscocarlos7263@gmail.com</li>
+                    <li>Discord: justmore1</li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h2><i class="fas fa-file-contract"></i> 7. Alterações nos Termos</h2>
+                <p>Reservamo-nos o direito de modificar estes Termos de Uso a qualquer momento. As alterações entrarão em vigor imediatamente após a publicação. O uso contínuo do serviço após quaisquer alterações constitui aceitação dos novos termos.</p>
+            </div>
+
+            <div class="terms-section">
+                <h2><i class="fas fa-globe-americas"></i> 8. Jurisdição</h2>
+                <p>Estes Termos são regidos pelas leis do Brasil. Qualquer disputa relacionada a estes Termos será resolvida nos tribunais competentes do Brasil.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fab fa-youtube"></i> YT Downloader Pro
+                </div>
+                <div class="footer-links">
+                    <a href="/" class="footer-link"><i class="fas fa-home"></i> Início</a>
+                    <a href="/terms.html" class="footer-link"><i class="fas fa-balance-scale"></i> Termos</a>
+                    <a href="/contact.html" class="footer-link"><i class="fas fa-envelope"></i> Contato</a>
+                    <a href="#" class="footer-link"><i class="fas fa-shield-alt"></i> Privacidade</a>
+                </div>
+                <div class="footer-disclaimer">
+                    <p>Este serviço não está afiliado ao YouTube. Todo conteúdo baixado é de responsabilidade do usuário.</p>
+                    <div class="developer-info">
+                        <i class="fas fa-code"></i> Developer by AKIRA
+                    </div>
+                    <p class="copyright">© 2025 YT Downloader Pro. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Efeito de aceitação dos termos
+        document.addEventListener('DOMContentLoaded', function() {
+            const lastVisit = localStorage.getItem('termsLastVisit');
+            const currentDate = new Date().toDateString();
+            
+            if (!lastVisit || lastVisit !== currentDate) {
+                localStorage.setItem('termsLastVisit', currentDate);
+                console.log('Termos de Uso visitados em: ' + currentDate);
+            }
+        });
+    </script>
+</body>
+</html>

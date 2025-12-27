@@ -1,0 +1,76 @@
+{
+  "themes": {
+    "default": {
+      "name": "Default",
+      "colors": {
+        "primary": "#FF0000",
+        "primary-dark": "#CC0000",
+        "secondary": "#282828",
+        "background": "#f5f7fa",
+        "surface": "#FFFFFF",
+        "text": "#0F0F0F",
+        "text-secondary": "#909090"
+      }
+    },
+    "dark": {
+      "name": "Dark Mode",
+      "colors": {
+        "primary": "#FF3333",
+        "primary-dark": "#CC0000",
+        "secondary": "#1a1a1a",
+        "background": "#0a0a0a",
+        "surface": "#1a1a1a",
+        "text": "#FFFFFF",
+        "text-secondary": "#aaaaaa"
+      }
+    },
+    "blue": {
+      "name": "Ocean Blue",
+      "colors": {
+        "primary": "#2196F3",
+        "primary-dark": "#1976D2",
+        "secondary": "#1565C0",
+        "background": "#E3F2FD",
+        "surface": "#FFFFFF",
+        "text": "#0D47A1",
+        "text-secondary": "#5C6BC0"
+      }
+    },
+    "purple": {
+      "name": "Royal Purple",
+      "colors": {
+        "primary": "#9C27B0",
+        "primary-dark": "#7B1FA2",
+        "secondary": "#4A148C",
+        "background": "#F3E5F5",
+        "surface": "#FFFFFF",
+        "text": "#4A148C",
+        "text-secondary": "#7E57C2"
+      }
+    },
+    "green": {
+      "name": "Forest Green",
+      "colors": {
+        "primary": "#4CAF50",
+        "primary-dark": "#388E3C",
+        "secondary": "#2E7D32",
+        "background": "#E8F5E9",
+        "surface": "#FFFFFF",
+        "text": "#1B5E20",
+        "text-secondary": "#66BB6A"
+      }
+    },
+    "amoled": {
+      "name": "True Black",
+      "colors": {
+        "primary": "#00FF00",
+        "primary-dark": "#00CC00",
+        "secondary": "#000000",
+        "background": "#000000",
+        "surface": "#111111",
+        "text": "#FFFFFF",
+        "text-secondary": "#888888"
+      }
+    }
+  }
+}

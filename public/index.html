@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 YouTube Downloader PRO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading -->
+    <div id="loading" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; display: flex; justify-content: center; align-items: center; z-index: 9999;">
+        <div style="text-align: center;">
+            <i class="fas fa-download fa-spin" style="font-size: 3em; color: #FF0000;"></i>
+            <p style="margin-top: 20px; font-size: 1.2em;">Carregando YouTube Downloader PRO...</p>
+        </div>
+    </div>
+
+    <!-- Navbar dinâmica (será preenchida pelo JavaScript) -->
+    <nav id="navbar" class="navbar"></nav>
+
+    <!-- Conteúdo principal -->
+    <div class="container">
+        <!-- Seção Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1><i class="fab fa-youtube"></i> YouTube Downloader PRO</h1>
+                <p class="subtitle">Baixe vídeos do YouTube em MP4 e extraia áudio em MP3 com alta qualidade</p>
+                
+                <!-- Se usuário NÃO logado: Mostrar botões de Login/Register -->
+                <div id="guest-section" class="auth-buttons">
+                    <a href="/login.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-sign-in-alt"></i> Fazer Login
+                    </a>
+                    <a href="/register.html" class="btn btn-outline btn-large">
+                        <i class="fas fa-user-plus"></i> Criar Conta
+                    </a>
+                </div>
+                
+                <!-- Se usuário LOGADO: Mostrar botão para Dashboard -->
+                <div id="user-section" class="auth-buttons" style="display: none;">
+                    <h3>Bem-vindo de volta!</h3>
+                    <p>Continue baixando seus vídeos favoritos</p>
+                    <a href="/dashboard.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-tachometer-alt"></i> Ir para Dashboard
+                    </a>
+                    <a href="#" onclick="startQuickDownload()" class="btn btn-success btn-large">
+                        <i class="fas fa-download"></i> Download Rápido
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <h2>🎯 Por que usar nosso downloader?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Super Rápido</h3>
+                    <p>Downloads em velocidade máxima</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>100% Seguro</h3>
+                    <p>Sem vírus ou malware</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-infinity"></i>
+                    <h3>Ilimitado</h3>
+                    <p>Sem limites de download</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-hdd"></i>
+                    <h3>Alta Qualidade</h3>
+                    <p>Até 4K e 320kbps</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Download (só aparece quando logado) -->
+        <section id="quick-download" class="quick-download" style="display: none;">
+            <h2><i class="fas fa-rocket"></i> Download Rápido</h2>
+            <div class="url-input">
+                <input type="text" id="quick-url" placeholder="Cole a URL do YouTube aqui...">
+                <button onclick="quickAnalyze()" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Analisar
+                </button>
+            </div>
+            <div id="quick-result"></div>
+        </section>
+
+        <!-- Stats (só aparece quando logado) -->
+        <section id="user-stats" class="user-stats" style="display: none;">
+            <h2><i class="fas fa-chart-line"></i> Suas Estatísticas</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-download"></i>
+                    <h3 id="total-downloads">0</h3>
+                    <p>Downloads Totais</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar-day"></i>
+                    <h3 id="today-downloads">0</h3>
+                    <p>Downloads Hoje</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-crown"></i>
+                    <h3 id="user-plan">Free</h3>
+                    <p>Seu Plano</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 YouTube Downloader PRO | Feito com <i class="fas fa-heart" style="color: #FF0000;"></i> por AKIRA</p>
+            <div class="footer-links">
+                <a href="/terms.html"><i class="fas fa-file-contract"></i> Termos</a>
+                <a href="/contact.html"><i class="fas fa-envelope"></i> Contato</a>
+                <a href="#" onclick="toggleTheme()"><i class="fas fa-moon"></i> Dark Mode</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/auth.js"></script>
+    <script src="/script.js"></script>
+    <script>
+        // Sistema de autenticação
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/verify');
+                const data = await response.json();
+                
+                if (data.authenticated && data.user) {
+                    // Usuário LOGADO
+                    document.getElementById('guest-section').style.display = 'none';
+                    document.getElementById('user-section').style.display = 'block';
+                    document.getElementById('quick-download').style.display = 'block';
+                    document.getElementById('user-stats').style.display = 'block';
+                    
+                    // Atualizar navbar para usuário logado
+                    updateNavbarForUser(data.user);
+                    
+                    // Carregar estatísticas
+                    loadUserStats();
+                } else {
+                    // Usuário NÃO logado
+                    document.getElementById('guest-section').style.display = 'block';
+                    document.getElementById('user-section').style.display = 'none';
+                    document.getElementById('quick-download').style.display = 'none';
+                    document.getElementById('user-stats').style.display = 'none';
+                    
+                    // Navbar para visitante
+                    updateNavbarForGuest();
+                }
+            } catch (error) {
+                console.error('Erro ao verificar autenticação:', error);
+            } finally {
+                // Esconder loading
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        function updateNavbarForUser(user) {
+            const navbar = document.getElementById('navbar');
+            navbar.innerHTML = `
+                <div class="nav-container">
+                    <a href="/" class="logo">
+                        <i class="fab fa-youtube"></i>
+                        <span>YT Downloader <strong>PRO</strong></span>
+                    </a>
+                    
+                    <div class="nav-menu">
+                        <a href="/" class="nav-link active">
+                            <i class="fas fa-home"></i> Início
+                        </a>
+                        <a href="/dashboard.html" class="nav-link">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                        <a href="/settings.html" class="nav-link">
+                            <i class="fas fa-cog"></i> Configurações
+                        </a>
+                        <a href="/contact.html" class="nav-link">
+                            <i class="fas fa-envelope"></i> Contato
+                        </a>
+                    </div>
+                    
+                    <div class="user-menu">
+                        <div class="user-info" onclick="toggleUserDropdown()">
+                            <img src="${user.avatar || 'https://ui-avatars.com/api/?name=' + user.username}" alt="Avatar">
+                            <div>
+                                <span>${user.username}</span>
+                                <span class="user-plan">${user.plan}</span>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <a href="/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a href="/settings.html"><i class="fas fa-cog"></i> Configurações</a>
+                            <a href="#" onclick="viewHistory()"><i class="fas fa-history"></i> Histórico</a>
+                            <div class="divider"></div>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sair</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateNavbarForGuest() {
+            const navbar = document.getElementById('navbar');
+            navbar.innerHTML = `
+                <div class="nav-container">
+                    <a href="/" class="logo">
+                        <i class="fab fa-youtube"></i>
+                        <span>YT Downloader <strong>PRO</strong></span>
+                    </a>
+                    
+                    <div class="nav-menu">
+                        <a href="/" class="nav-link active">
+                            <i class="fas fa-home"></i> Início
+                        </a>
+                        <a href="/contact.html" class="nav-link">
+                            <i class="fas fa-envelope"></i> Contato
+                        </a>
+                        <a href="/terms.html" class="nav-link">
+                            <i class="fas fa-file-contract"></i> Termos
+                        </a>
+                    </div>
+                    
+                    <div class="nav-actions">
+                        <a href="/login.html" class="btn btn-outline">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                        <a href="/register.html" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Registrar
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadUserStats() {
+            try {
+                const response = await fetch('/api/stats', {
+                    headers: {
+                        'Authorization': 'Bearer ' + getToken()
+                    }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('total-downloads').textContent = data.stats.totalDownloads;
+                    document.getElementById('today-downloads').textContent = data.stats.todayDownloads;
+                    document.getElementById('user-plan').textContent = data.stats.plan || 'Free';
+                }
+            } catch (error) {
+                console.error('Erro ao carregar estatísticas:', error);
+            }
+        }
+
+        function getToken() {
+            // Buscar token dos cookies
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                const [name, value] = cookie.trim().split('=');
+                if (name === 'token') {
+                    return value;
+                }
+            }
+            return null;
+        }
+
+        function toggleUserDropdown() {
+            const dropdown = document.getElementById('user-dropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        async function logout() {
+            try {
+                await fetch('/api/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                
+                // Redirecionar para home
+                window.location.href = '/';
+            } catch (error) {
+                console.error('Erro ao fazer logout:', error);
+            }
+        }
+
+        function startQuickDownload() {
+            document.getElementById('quick-download').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('quick-url').focus();
+        }
+
+        async function quickAnalyze() {
+            const url = document.getElementById('quick-url').value;
+            if (!url) {
+                alert('Por favor, cole uma URL do YouTube');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('quick-result');
+            resultDiv.innerHTML = '<p>Analisando vídeo...</p>';
+            
+            try {
+                const response = await fetch('/api/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ url })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="video-info">
+                            <h3>${data.videoInfo.title}</h3>
+                            <p>Canal: ${data.videoInfo.author}</p>
+                            <div class="quick-options">
+                                <button onclick="quickDownload('video', '720p')" class="btn btn-primary">
+                                    <i class="fas fa-video"></i> Baixar MP4 (720p)
+                                </button>
+                                <button onclick="quickDownload('audio', '128kbps')" class="btn btn-success">
+                                    <i class="fas fa-music"></i> Baixar MP3
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<p class="error">Erro ao analisar vídeo</p>';
+            }
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', checkAuth);
+    </script>
+</body>
+</html>

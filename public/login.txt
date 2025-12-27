@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | YouTube Downloader PRO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/theme.css">
+    <style>
+        /* Background Animation */
+        .login-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-dark);
+            z-index: -2;
+        }
+
+        .login-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(255, 0, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 80%, rgba(62, 166, 255, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite alternate;
+        }
+
+        /* Login Container */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 40px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Login Card */
+        .login-card {
+            background: var(--gradient-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        /* Logo Section */
+        .login-logo {
+            padding: 40px 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            color: white;
+            animation: pulse 3s infinite;
+        }
+
+        .login-logo h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, var(--youtube-text), var(--youtube-red-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-logo p {
+            color: var(--youtube-text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Form */
+        .login-form {
+            padding: 40px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0 30px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--youtube-red);
+        }
+
+        .forgot-password {
+            color: var(--success);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            color: var(--info);
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: var(--youtube-text-secondary);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .divider span {
+            padding: 0 16px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Social Login */
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            color: var(--youtube-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .social-btn.google { color: #DB4437; }
+        .social-btn.github { color: #FFFFFF; }
+
+        /* Footer */
+        .login-footer {
+            padding: 30px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--youtube-text-secondary);
+        }
+
+        .login-footer a {
+            color: var(--success);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 4px;
+            transition: var(--transition);
+        }
+
+        .login-footer a:hover {
+            color: var(--info);
+        }
+
+        /* Back Button */
+        .back-button {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius);
+            color: var(--youtube-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-4px);
+        }
+
+        /* Message */
+        .message {
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            display: none;
+            animation: slideInRight 0.5s ease;
+        }
+
+        .message.success {
+            background: rgba(62, 166, 255, 0.1);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(255, 78, 69, 0.1);
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+            display: block;
+        }
+
+        /* Password Toggle */
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--youtube-text-secondary);
+            cursor: pointer;
+            padding: 4px;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--youtube-text);
+        }
+
+        /* Loading State */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 15, 15, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .loading.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--youtube-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .login-page {
+                padding: 60px 16px 20px;
+            }
+            
+            .login-logo,
+            .login-form {
+                padding: 30px 24px;
+            }
+            
+            .login-logo h1 {
+                font-size: 2rem;
+            }
+            
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+            
+            .back-button {
+                top: 20px;
+                left: 20px;
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="login-background"></div>
+
+    <!-- Back Button -->
+    <a href="/" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Voltar ao site
+    </a>
+
+    <!-- Loading Overlay -->
+    <div class="loading" id="loading">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Autenticando...</p>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="login-page">
+        <div class="login-container">
+            <div class="login-card">
+                <!-- Logo -->
+                <div class="login-logo">
+                    <div class="logo-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h1>YT Downloader PRO</h1>
+                    <p>Entre na sua conta para continuar</p>
+                </div>
+
+                <!-- Message -->
+                <div id="message" class="message"></div>
+
+                <!-- Form -->
+                <form id="loginForm" class="login-form">
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label class="form-label" for="email">
+                            <i class="fas fa-envelope"></i>
+                            Endereço de E-mail
+                        </label>
+                        <div class="input-with-icon">
+                            <div class="icon">
+                                <i class="fas fa-at"></i>
+                            </div>
+                            <input type="email" id="email" class="form-control" placeholder="seu@email.com" required>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label class="form-label" for="password">
+                            <i class="fas fa-lock"></i>
+                            Senha
+                        </label>
+                        <div class="input-with-icon">
+                            <div class="icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <input type="password" id="password" class="form-control" placeholder="Sua senha" required>
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="form-actions">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar na Conta
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span>Ou continue com</span>
+                </div>
+
+                <!-- Social Login -->
+                <div class="social-login">
+                    <a href="#" class="social-btn google" id="googleLogin">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </a>
+                    <a href="#" class="social-btn github" id="githubLogin">
+                        <i class="fab fa-github"></i>
+                        GitHub
+                    </a>
+                </div>
+
+                <!-- Footer -->
+                <div class="login-footer">
+                    <p>
+                        Não tem uma conta?
+                        <a href="/register.html">Cadastre-se agora</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Check if already logged in
+            await checkAuthStatus();
+            
+            // Initialize event listeners
+            initEventListeners();
+            
+            // Focus on email input
+            document.getElementById('email').focus();
+        });
+
+        // ==================== AUTH CHECK ====================
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/api/verify');
+                const data = await response.json();
+                
+                if (data.authenticated) {
+                    showMessage('Você já está logado! Redirecionando...', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/dashboard.html';
+                    }, 1500);
+                }
+            } catch (error) {
+                console.log('Not authenticated');
+            }
+        }
+
+        // ==================== EVENT LISTENERS ====================
+        function initEventListeners() {
+            // Toggle password visibility
+            document.getElementById('togglePassword').addEventListener('click', togglePassword);
+            
+            // Form submission
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // Social login buttons
+            document.getElementById('googleLogin').addEventListener('click', handleSocialLogin);
+            document.getElementById('githubLogin').addEventListener('click', handleSocialLogin);
+            
+            // Input animations
+            setupInputAnimations();
+        }
+
+        // ==================== PASSWORD TOGGLE ====================
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // ==================== INPUT ANIMATIONS ====================
+        function setupInputAnimations() {
+            const inputs = document.querySelectorAll('.form-control');
+            
+            inputs.forEach(input => {
+                // Focus effect
+                input.addEventListener('focus', function() {
+                    this.parentElement.style.transform = 'scale(1.02)';
+                });
+                
+                // Blur effect
+                input.addEventListener('blur', function() {
+                    this.parentElement.style.transform = 'scale(1)';
+                });
+                
+                // Live validation for email
+                if (input.type === 'email') {
+                    input.addEventListener('blur', validateEmail);
+                }
+            });
+        }
+
+        // ==================== VALIDATION ====================
+        function validateEmail() {
+            const email = this.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!email) {
+                this.style.borderColor = 'var(--danger)';
+                return false;
+            } else if (!emailRegex.test(email)) {
+                this.style.borderColor = 'var(--warning)';
+                return false;
+            } else {
+                this.style.borderColor = 'var(--success)';
+                return true;
+            }
+        }
+
+        // ==================== MESSAGE DISPLAY ====================
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            // Auto-hide after 5 seconds
+            if (type === 'error') {
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // ==================== LOADING STATE ====================
+        function setLoading(loading) {
+            const loadingDiv = document.getElementById('loading');
+            const button = document.getElementById('loginBtn');
+            
+            if (loading) {
+                loadingDiv.classList.add('show');
+                button.disabled = true;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Autenticando...';
+            } else {
+                loadingDiv.classList.remove('show');
+                button.disabled = false;
+                button.innerHTML = '<i class="fas fa-sign-in-alt"></i> Entrar na Conta';
+            }
+        }
+
+        // ==================== LOGIN HANDLER ====================
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // Validation
+            if (!email || !password) {
+                showMessage('Por favor, preencha todos os campos', 'error');
+                return;
+            }
+            
+            if (!validateEmail.call({ value: email })) {
+                showMessage('Por favor, insira um e-mail válido', 'error');
+                return;
+            }
+            
+            // Start loading
+            setLoading(true);
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password }),
+                    credentials: 'include'
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showMessage('Login realizado com sucesso! Redirecionando...', 'success');
+                    
+                    // Save user data
+                    if (rememberMe) {
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                    }
+                    
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = '/dashboard.html';
+                    }, 1500);
+                } else {
+                    showMessage(data.error || 'Erro ao fazer login', 'error');
+                    setLoading(false);
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showMessage('Erro de conexão. Tente novamente.', 'error');
+                setLoading(false);
+            }
+        }
+
+        // ==================== SOCIAL LOGIN ====================
+        function handleSocialLogin(e) {
+            e.preventDefault();
+            const provider = this.classList.contains('google') ? 'Google' : 'GitHub';
+            
+            showMessage(`Login com ${provider} em desenvolvimento`, 'info');
+            
+            // Simulate loading
+            const button = this;
+            const originalHTML = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Conectando...';
+            button.style.pointerEvents = 'none';
+            
+            setTimeout(() => {
+                button.innerHTML = originalHTML;
+                button.style.pointerEvents = 'auto';
+            }, 2000);
+        }
+
+        // ==================== KEYBOARD SHORTCUTS ====================
+        document.addEventListener('keydown', function(e) {
+            // Submit form with Ctrl+Enter or Cmd+Enter
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+            }
+            
+            // Toggle password with Alt+P
+            if (e.altKey && e.key === 'p') {
+                document.getElementById('togglePassword').click();
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

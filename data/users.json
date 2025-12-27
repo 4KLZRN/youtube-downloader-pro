@@ -1,0 +1,55 @@
+{
+  "users": [
+    {
+      "id": "356f4f15-7800-4f7d-a345-4810e977fa1c",
+      "email": "francisocarlos7263@gmail.com",
+      "password": "e8435ac77f04623849e2a1860b10a77075770b7a4635201cc22725ff1cf4ce0b",
+      "username": "eitacomoxita",
+      "avatar": "https://ui-avatars.com/api/?name=eitacomoxita&background=random&color=fff",
+      "createdAt": "2025-12-27T01:00:34.770Z",
+      "lastLogin": "2025-12-27T01:00:34.770Z",
+      "isActive": true,
+      "plan": "free",
+      "downloadCount": 0,
+      "settings": {
+        "theme": "default",
+        "autoDownload": false,
+        "notifications": true,
+        "language": "pt-BR",
+        "downloadPath": "downloads",
+        "concurrentDownloads": 3,
+        "defaultQuality": "720p",
+        "defaultFormat": "video",
+        "enableSounds": true,
+        "enableAnimations": true,
+        "darkMode": "auto"
+      }
+    },
+    {
+      "id": "88202cef-93a9-4369-b9e8-8011eec5cad0",
+      "email": "brena8420@gmail.com",
+      "password": "e8435ac77f04623849e2a1860b10a77075770b7a4635201cc22725ff1cf4ce0b",
+      "username": "eitacomoxita1",
+      "avatar": "https://ui-avatars.com/api/?name=eitacomoxita1&background=random&color=fff",
+      "createdAt": "2025-12-27T01:32:26.316Z",
+      "lastLogin": "2025-12-27T01:32:26.316Z",
+      "isActive": true,
+      "plan": "free",
+      "downloadCount": 0,
+      "settings": {
+        "theme": "default",
+        "autoDownload": false,
+        "notifications": true,
+        "language": "pt-BR",
+        "downloadPath": "downloads",
+        "concurrentDownloads": 3,
+        "defaultQuality": "720p",
+        "defaultFormat": "video",
+        "enableSounds": true,
+        "enableAnimations": true,
+        "darkMode": "auto"
+      }
+    }
+  ],
+  "sessions": []
+}
